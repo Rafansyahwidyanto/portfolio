@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rafansyah Widyanto</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -88,9 +89,9 @@
     background: rgba(22, 22, 21, 0.85);
   }
   nav.floating .nav-inner{
-    max-width:760px;
+    max-width:min(980px, calc(100% - 32px));
     margin:14px auto 0;
-    padding:12px 28px;
+    padding:10px 18px 10px 14px;
     border-radius:99px;
     border-bottom:1px solid transparent;
     border:1px solid var(--line);
@@ -210,7 +211,7 @@
   .nav-dropdown-panel a:hover,
   .nav-dropdown-panel a:focus-visible{background:var(--bg);outline:none;}
 
-  @media (max-width:760px){
+  @media (max-width:1023px){
     .nav-links{display:none;}
     .nav-toggle{display:flex;}
     nav .nav-inner{margin:0 16px;padding:16px 20px;}
@@ -534,7 +535,7 @@
   }
   .moment-gallery{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:14px;
   }
   .moment-item{
@@ -570,10 +571,9 @@
     transition:opacity 0.25s ease, transform 0.25s ease;
   }
   .moment-item:hover .expand-icon{opacity:1;transform:scale(1);}
-  .moment-item.wide{grid-column:span 2;}
+  .moment-item.wide{grid-column:1/-1;aspect-ratio:16/9;}
   @media (max-width:760px){
-    .moment-gallery{grid-template-columns:repeat(2,1fr);}
-    .moment-item.wide{grid-column:span 2;}
+    .moment-gallery{gap:8px;}
     .moment-item .expand-icon{opacity:1;transform:scale(1);}
   }
 
@@ -1006,13 +1006,20 @@
   .reveal.in{opacity:1;transform:translateY(0);}
 
   ::placeholder{color:#a8a49a;}
+  .lang-toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;margin-right:8px;font-size:.72rem}
+  .lang-toggle span{padding:4px 8px;border-radius:999px;color:var(--dim)}
+  .lang-toggle span.on{background:var(--ink);color:var(--bg)}
+  nav .nav-inner{gap:24px;}
+  .nav-logo,.nav-links a{white-space:nowrap;}
+  .nav-right{gap:24px !important;}
+  .nav-links{gap:28px;}
 </style>
 </head>
 <body>
 
 <nav id="mainNav">
   <div class="nav-inner">
-    <div class="nav-logo mono">Portfolio</div>
+    <div class="nav-logo mono" style="display:flex;align-items:center;gap:10px"><img src="assets/favicon.svg" alt="Logo RW" width="32" height="32" style="border-radius:50%;box-shadow:0 0 0 1px var(--line)">Portfolio</div>
     
     <!-- Semua disatukan dalam grup Kanan agar jaraknya pas dan rapat -->
     <div class="nav-right" style="display:flex; align-items:center; gap:32px;">
@@ -1027,6 +1034,7 @@
       
       <div style="display:flex; align-items:center; gap:8px;">
         <!-- Tombol diupdate agar berisi 2 span bertumpuk (Matahari & Bulan) -->
+        <button id="langToggle" class="lang-toggle mono" type="button" aria-label="Bahasa / Language"><span data-l="id">ID</span><span data-l="en">EN</span></button>
         <button id="themeToggle" class="theme-toggle" aria-label="Ganti Tema">
           <span class="icon-sun">☀️</span>
           <span class="icon-moon">🌙</span>
@@ -1087,7 +1095,7 @@
 
     <div class="hero-right">
       <div class="portrait">
-        <img src="assets/foto.jpg" alt="Foto Potret">
+        <img src="assets/Foto.jpg" alt="Foto Potret">
       </div>
       <div class="portrait-tag mono">2026 · Aktif</div>
     </div>
@@ -1193,16 +1201,16 @@
     <div class="project-grid">
 
       <div class="project-card" data-project="true"
-        data-title="Chatbot Personal"
-        data-repo="https://github.com/Rafansyahwidyanto/ChatbotPersonal"
-        data-img="assets/projects/chatbot-personal.jpg"
-        data-desc="Chatbot personal berbasis integrasi LLM-Based Tools dan Gemini API untuk Data Scientists. Chatbot ini dibangun untuk membantu menjawab pertanyaan dan mengolah data secara interaktif melalui antarmuka web."
+        data-title="GasPro E-commerce"
+        data-repo="https://github.com/Rafansyahwidyanto/GasPro_E-commerce"
+        data-img="assets/projects/gaspro.jpg"
+        data-desc="Website e-commerce Gaspro Automotive Care untuk produk perawatan otomotif, dengan katalog produk, pencarian, wishlist, keranjang belanja, akun pengguna, product knowledge, serta halaman layanan maklon B2B / OEM."
         >
-        <div class="project-thumb"><img src="assets/projects/chatbot-personal.jpg" alt="Screenshot Chatbot Personal"></div>
+        <div class="project-thumb"><img src="assets/projects/gaspro.jpg" alt="Screenshot GasPro E-commerce"></div>
         <div class="project-body">
-          <h3>Chatbot Personal</h3>
-          <p>ChatBot LLM-Based Tools and Gemini API Integration for Data Scientists.</p>
-          <div class="project-tags"><span>Web Development</span><span>HTML</span><span>CSS</span><span>PHP</span><span>Streamlit</span></div>
+          <h3>GasPro E-commerce</h3>
+          <p>Website e-commerce produk perawatan otomotif.</p>
+          <div class="project-tags"><span>Web Development</span><span>E-Commerce</span><span>B2B / OEM</span></div>
           <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
         </div>
       </div>
@@ -1221,6 +1229,34 @@
         </div>
       </div>
       <div class="project-card" data-project="true"
+        data-title="Farmasi Cerdas"
+        data-repo="https://github.com/Rafansyahwidyanto/FarmasiCerdas"
+        data-img="assets/projects/farmasi-cerdas.jpg"
+        data-desc="Media informasi dan edukasi kefarmasian untuk membantu masyarakat memahami penggunaan obat secara aman dan rasional, dengan pencarian obat, materi edukasi, informasi penyakit, dan tips."
+        >
+        <div class="project-thumb"><img src="assets/projects/farmasi-cerdas.jpg" alt="Screenshot Farmasi Cerdas"></div>
+        <div class="project-body">
+          <h3>Farmasi Cerdas</h3>
+          <p>Media informasi dan edukasi penggunaan obat.</p>
+          <div class="project-tags"><span>Web Development</span><span>Edukasi Kesehatan</span></div>
+          <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-project="true"
+        data-title="Fake News Detection"
+        data-repo="https://github.com/Rafansyahwidyanto/Fake_News_Detection"
+        data-img=""
+        data-desc="Project untuk mendeteksi apakah sebuah berita tergolong palsu (hoax) atau asli."
+        >
+        <div class="project-thumb"></div>
+        <div class="project-body">
+          <h3>Fake News Detection</h3>
+          <p>Deteksi berita palsu.</p>
+          <div class="project-tags"><span>Machine Learning</span></div>
+          <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-project="true"
         data-title="Detection Bot"
         data-repo="https://github.com/Rafansyahwidyanto/DetectionBot"
         data-img="assets/projects/detection-bot.jpg"
@@ -1235,30 +1271,16 @@
         </div>
       </div>
       <div class="project-card" data-project="true"
-        data-title="Toko Alat Musik"
-        data-repo="https://github.com/Rafansyahwidyanto/tokoalatmusik"
-        data-img="assets/projects/toko-alat-musik.jpg"
-        data-desc="Website e-commerce sederhana untuk penjualan alat musik, mencakup fitur katalog produk, keranjang belanja, dan proses transaksi dasar berbasis HTML, CSS, dan PHP."
+        data-title="Chatbot Personal"
+        data-repo="https://github.com/Rafansyahwidyanto/ChatbotPersonal"
+        data-img="assets/projects/chatbot-personal.jpg"
+        data-desc="Chatbot personal berbasis integrasi LLM-Based Tools dan Gemini API untuk Data Scientists. Chatbot ini dibangun untuk membantu menjawab pertanyaan dan mengolah data secara interaktif melalui antarmuka web."
         >
-        <div class="project-thumb"><img src="assets/projects/toko-alat-musik.jpg" alt="Screenshot Toko Alat Musik"></div>
+        <div class="project-thumb"><img src="assets/projects/chatbot-personal.jpg" alt="Screenshot Chatbot Personal"></div>
         <div class="project-body">
-          <h3>Toko Alat Musik</h3>
-          <p>Website e-commerce sederhana untuk penjualan alat musik.</p>
-          <div class="project-tags"><span>Web Development</span><span>HTML</span><span>CSS</span><span>PHP</span></div>
-          <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
-        </div>
-      </div>
-      <div class="project-card" data-project="true"
-        data-title="Data Mining"
-        data-repo="https://github.com/Rafansyahwidyanto/DataMiningApriori"
-        data-img=""
-        data-desc="Project analisis Market Basket menggunakan algoritma Apriori untuk mengidentifikasi asosiasi antar-item, yaitu pola dimana pembelian item A cenderung diikuti pembelian item B, diolah dari dataset transaksi menggunakan Java dan Microsoft Excel."
-        >
-        <div class="project-thumb"></div>
-        <div class="project-body">
-          <h3>Data Mining</h3>
-          <p>Project ini untuk mengidentifikasi item-item yang, jika item A dibeli, maka item B juga akan dibeli.</p>
-          <div class="project-tags"><span>Data Mining</span><span>Java</span><span>Microsoft Excel</span><span>Dataset</span><span>Apriori</span></div>
+          <h3>Chatbot Personal</h3>
+          <p>ChatBot LLM-Based Tools and Gemini API Integration for Data Scientists.</p>
+          <div class="project-tags"><span>Web Development</span><span>HTML</span><span>CSS</span><span>PHP</span><span>Streamlit</span></div>
           <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
         </div>
       </div>
@@ -1277,16 +1299,44 @@
         </div>
       </div>
       <div class="project-card" data-project="true"
-        data-title="Lyrics Song Terminal"
+        data-title="Toko Alat Musik"
+        data-repo="https://github.com/Rafansyahwidyanto/tokoalatmusik"
+        data-img="assets/projects/toko-alat-musik.jpg"
+        data-desc="Website e-commerce sederhana untuk penjualan alat musik, mencakup fitur katalog produk, keranjang belanja, dan proses transaksi dasar berbasis HTML, CSS, dan PHP."
+        >
+        <div class="project-thumb"><img src="assets/projects/toko-alat-musik.jpg" alt="Screenshot Toko Alat Musik"></div>
+        <div class="project-body">
+          <h3>Toko Alat Musik</h3>
+          <p>Website e-commerce sederhana untuk penjualan alat musik.</p>
+          <div class="project-tags"><span>Web Development</span><span>HTML</span><span>CSS</span><span>PHP</span></div>
+          <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-project="true"
+        data-title="Lyrics Song Program"
         data-repo="https://github.com/Rafansyahwidyanto/LyricsProgram"
         data-img="assets/projects/lyrics-program.jpg"
         data-desc="Program berbasis Python yang menampilkan lirik lagu secara berjalan (running text) langsung di terminal, mengikuti waktu berjalannya lagu."
         >
-        <div class="project-thumb"><img src="assets/projects/lyrics-program.jpg" alt="Screenshot Lyrics Song Terminal"></div>
+        <div class="project-thumb"><img src="assets/projects/lyrics-program.jpg" alt="Screenshot Lyrics Song Program"></div>
         <div class="project-body">
-          <h3>Lyrics Song Terminal</h3>
+          <h3>Lyrics Song Program</h3>
           <p>Program python untuk menampilkan lirik lagu pada terminal.</p>
           <div class="project-tags"><span>Running Lyrics</span><span>Python</span></div>
+          <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-project="true"
+        data-title="Data Mining"
+        data-repo="https://github.com/Rafansyahwidyanto/DataMiningApriori"
+        data-img=""
+        data-desc="Project analisis Market Basket menggunakan algoritma Apriori untuk mengidentifikasi asosiasi antar-item, yaitu pola dimana pembelian item A cenderung diikuti pembelian item B, diolah dari dataset transaksi menggunakan Java dan Microsoft Excel."
+        >
+        <div class="project-thumb"></div>
+        <div class="project-body">
+          <h3>Data Mining</h3>
+          <p>Project ini untuk mengidentifikasi item-item yang, jika item A dibeli, maka item B juga akan dibeli.</p>
+          <div class="project-tags"><span>Data Mining</span><span>Java</span><span>Microsoft Excel</span><span>Dataset</span><span>Apriori</span></div>
           <a class="project-link mono" href="#"><span class="arrow">→</span> Lihat detail</a>
         </div>
       </div>
@@ -1322,6 +1372,15 @@
   <!-- DATA SERTIFIKAT -->
   <div id="certData" hidden>
     <div class="cert-group" data-group="sertifikat">
+      <div class="cert-item" data-name="Semifinalis STACK GDGoC ITB Hackathon 2026" data-issuer="GDGoC Institut Teknologi Bandung" data-year="2026" data-desc="Lolos hingga babak semifinal STACK GDGoC ITB Hackathon 2026 bersama Team membangun." data-pdf="assets/certs/pdf/cert27.pdf" data-thumb="assets/certs/thumb/cert27.jpg"></div>
+      <div class="cert-item" data-name="Technical Workshop &amp; Talkshow Data Science" data-issuer="Hacktiv8" data-year="2026" data-desc="Sertifikat partisipasi dalam Technical Workshop by Hacktiv8 serta sesi Talkshow &amp; Workshop bertema Data Science." data-pdf="assets/certs/pdf/cert28.pdf" data-thumb="assets/certs/thumb/cert28.jpg"></div>
+      <div class="cert-item" data-name="Company Visit: Step Into Your Future" data-issuer="BEM Fakultas Teknologi Informasi - Universitas Budi Luhur" data-year="2026" data-desc="Peserta Company Visit ke Panasonic Manufacturing Indonesia bertema karier di industri teknologi digital dan manufaktur." data-pdf="assets/certs/pdf/cert29.pdf" data-thumb="assets/certs/thumb/cert29.jpg"></div>
+      <div class="cert-item" data-name="Seminar SI Fest 2026: Building a Business in the Digital Era" data-issuer="HIMASI - SI Fest 2026" data-year="2026" data-desc="Peserta seminar dalam Sistem Informasi Festival 2026 'Diving Deep into Technology'." data-pdf="assets/certs/pdf/cert30.pdf" data-thumb="assets/certs/thumb/cert30.jpg"></div>
+      <div class="cert-item" data-name="Panitia Sistem Informasi Festival 2026" data-issuer="HIMASI - Universitas Budi Luhur" data-year="2026" data-desc="Panitia Sistem Informasi Festival 2026 'Diving Deep into Technology'." data-pdf="assets/certs/pdf/cert31.pdf" data-thumb="assets/certs/thumb/cert31.jpg"></div>
+      <div class="cert-item" data-name="Introduction to Large Language Models" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Menyelesaikan kursus Introduction to Large Language Models (1 jam 30 menit pembelajaran)." data-pdf="assets/certs/pdf/cert32.pdf" data-thumb="assets/certs/thumb/cert32.jpg"></div>
+      <div class="cert-item" data-name="Lab: Troubleshoot Your Code Using IBM Bob" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Menyelesaikan kursus Lab: Troubleshoot Your Code Using IBM Bob (30 menit pembelajaran)." data-pdf="assets/certs/pdf/cert33.pdf" data-thumb="assets/certs/thumb/cert33.jpg"></div>
+      <div class="cert-item" data-name="Classifying Data Using IBM Granite" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Menyelesaikan kursus Classifying Data Using IBM Granite (1 jam 30 menit pembelajaran)." data-pdf="assets/certs/pdf/cert34.pdf" data-thumb="assets/certs/thumb/cert34.jpg"></div>
+      <div class="cert-item" data-name="Unleashing the Power of AI Agents" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Menyelesaikan kursus Unleashing the Power of AI Agents (1 jam 30 menit pembelajaran)." data-pdf="assets/certs/pdf/cert35.pdf" data-thumb="assets/certs/thumb/cert35.jpg"></div>
       <div class="cert-item" data-name="MAKRAB Sistem Informasi 2024 - A Nights of Thrills and Chills" data-issuer="HIMASI - Universitas Budi Luhur" data-year="2024" data-desc="Peserta dalam acara MAKRAB Sistem Informasi 2024, diselenggarakan oleh Himpunan Mahasiswa Sistem Informasi (HIMASI) di Villa Panatraco, Cibogo Puncak." data-pdf="assets/certs/pdf/cert01.pdf" data-thumb="assets/certs/thumb/cert01.jpg"></div>
       <div class="cert-item" data-name="Technical Workshop & Talkshow AI Engineer" data-issuer="Hacktiv8" data-year="2026" data-desc="Sertifikat partisipasi dalam Technical Workshop by Hacktiv8 serta sesi Talkshow & Workshop bertema AI Engineer." data-pdf="assets/certs/pdf/cert06.pdf" data-thumb="assets/certs/thumb/cert06.jpg"></div>
       <div class="cert-item" data-name="Certificate of Accomplishment - LLM-Based Tools & Gemini API Integration" data-issuer="Hacktiv8 x Maju Bareng AI" data-year="2026" data-desc="Menyelesaikan program Maju Bareng AI dengan kursus LLM-Based Tools & Gemini API Integration for Data Scientists, termasuk proyek akhir." data-pdf="assets/certs/pdf/cert02.pdf" data-thumb="assets/certs/thumb/cert02.jpg"></div>
@@ -1341,6 +1400,11 @@
       <div class="cert-item" data-name="Talkshow Festival of Innovation IV - Ideas and Technology Collaboration for Innovation" data-issuer="BEM Fakultas Teknologi Informasi - Universitas Budi Luhur" data-year="2025" data-desc="Peserta talkshow dalam acara Festival of Innovation IV di Auditorium Grha Mahardika Bujana, Universitas Budi Luhur." data-pdf="assets/certs/pdf/cert18.pdf" data-thumb="assets/certs/thumb/cert18.jpg"></div>
     </div>
     <div class="cert-group" data-group="sertifikasi">
+      <div class="cert-item" data-name="Siswa Tersertifikasi Gemini - Universitas" data-issuer="Google for Education" data-year="2026" data-desc="Kualifikasi pengetahuan dan kompetensi dasar menggunakan AI Google di lingkungan pendidikan. Berlaku 10 Desember 2026 - 10 Desember 2029." data-pdf="assets/certs/pdf/cert36.pdf" data-thumb="assets/certs/thumb/cert36.jpg"></div>
+      <div class="cert-item" data-name="IT - AI Agent for Programming" data-issuer="IBM SkillsBuild x Hacktiv8" data-year="2026" data-desc="Menyelesaikan program IBM SkillsBuild University Education beserta proyek akhir." data-pdf="assets/certs/pdf/cert37.pdf" data-thumb="assets/certs/thumb/cert37.jpg"></div>
+      <div class="cert-item" data-name="Data - AI Agent for Data Analysis" data-issuer="IBM SkillsBuild x Hacktiv8" data-year="2026" data-desc="Menyelesaikan program IBM SkillsBuild University Education beserta proyek akhir." data-pdf="assets/certs/pdf/cert38.pdf" data-thumb="assets/certs/thumb/cert38.jpg"></div>
+      <div class="cert-item" data-name="Getting Started with Data" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Kredensial digital IBM, dapat diverifikasi melalui Credly." data-pdf="assets/certs/pdf/cert39.pdf" data-thumb="assets/certs/thumb/cert39.jpg"></div>
+      <div class="cert-item" data-name="Build an AI Agent" data-issuer="IBM SkillsBuild" data-year="2026" data-desc="Kredensial digital IBM, dapat diverifikasi melalui Credly." data-pdf="assets/certs/pdf/cert40.pdf" data-thumb="assets/certs/thumb/cert40.jpg"></div>
       <div class="cert-item" data-name="Belajar Machine Learning untuk Pemula" data-issuer="Dicoding Indonesia" data-year="2026" data-desc="Sertifikat Kompetensi Kelulusan Dicoding Academy atas kelulusan pada kelas Belajar Machine Learning untuk Pemula." data-pdf="assets/certs/pdf/cert19.pdf" data-thumb="assets/certs/thumb/cert19.jpg"></div>
       <div class="cert-item" data-name="Belajar Dasar Cloud dan Gen AI di AWS" data-issuer="Dicoding Indonesia" data-year="2026" data-desc="Sertifikat Kompetensi Kelulusan Dicoding Academy atas kelulusan pada kelas Belajar Dasar Cloud dan Gen AI di AWS." data-pdf="assets/certs/pdf/cert20.pdf" data-thumb="assets/certs/thumb/cert20.jpg"></div>
       <div class="cert-item" data-name="Belajar Dasar Structured Query Language (SQL)" data-issuer="Dicoding Indonesia" data-year="2026" data-desc="Sertifikat Kompetensi Kelulusan Dicoding Academy atas kelulusan pada kelas Belajar Dasar Structured Query Language (SQL)." data-pdf="assets/certs/pdf/cert21.pdf" data-thumb="assets/certs/thumb/cert21.jpg"></div>
@@ -1422,24 +1486,24 @@
       <div>
         <div class="gallery-heading">Galleries</div>
         <div class="moment-gallery" id="momentGallery">
-          <div class="moment-item wide" data-caption="Momen 1" tabindex="0" role="button" aria-label="Perbesar Momen 1">
-            <div class="placeholder-txt">[Momen 1]</div>
+          <div class="moment-item wide" data-caption="Foto bersama HIMASI" tabindex="0" role="button" aria-label="Perbesar Foto bersama HIMASI">
+            <img src="assets/gallery/himasi.jpg" alt="Foto bersama HIMASI" style="object-position:50% 50%" loading="lazy">
             <span class="expand-icon">⤢</span>
           </div>
-          <div class="moment-item" data-caption="Momen 2" tabindex="0" role="button" aria-label="Perbesar Momen 2">
-            <div class="placeholder-txt">[Momen 2]</div>
+          <div class="moment-item" data-caption="Sistem Informasi Festival 2026" tabindex="0" role="button" aria-label="Perbesar Sistem Informasi Festival 2026">
+            <img src="assets/gallery/si-fest-2026.jpg" alt="Sistem Informasi Festival 2026" style="object-position:50% 80%" loading="lazy">
             <span class="expand-icon">⤢</span>
           </div>
-          <div class="moment-item" data-caption="Momen 3" tabindex="0" role="button" aria-label="Perbesar Momen 3">
-            <div class="placeholder-txt">[Momen 3]</div>
+          <div class="moment-item" data-caption="Study Club" tabindex="0" role="button" aria-label="Perbesar Study Club">
+            <img src="assets/gallery/study-club.jpg" alt="Study Club" style="object-position:50% 65%" loading="lazy">
             <span class="expand-icon">⤢</span>
           </div>
-          <div class="moment-item" data-caption="Momen 4" tabindex="0" role="button" aria-label="Perbesar Momen 4">
-            <div class="placeholder-txt">[Momen 4]</div>
+          <div class="moment-item" data-caption="Kunjungan ke OPPO Indonesia Manufacturing" tabindex="0" role="button" aria-label="Perbesar Kunjungan ke OPPO Indonesia Manufacturing">
+            <img src="assets/gallery/kunjungan-oppo.jpg" alt="Kunjungan ke OPPO Indonesia Manufacturing" style="object-position:50% 80%" loading="lazy">
             <span class="expand-icon">⤢</span>
           </div>
-          <div class="moment-item" data-caption="Momen 5" tabindex="0" role="button" aria-label="Perbesar Momen 5">
-            <div class="placeholder-txt">[Momen 5]</div>
+          <div class="moment-item wide" data-caption="Company Visit ke Panasonic Manufacturing Indonesia" tabindex="0" role="button" aria-label="Perbesar Company Visit ke Panasonic Manufacturing Indonesia">
+            <img src="assets/gallery/kunjungan-panasonic.jpg" alt="Company Visit ke Panasonic Manufacturing Indonesia" style="object-position:50% 65%" loading="lazy">
             <span class="expand-icon">⤢</span>
           </div>
         </div>
@@ -1474,6 +1538,7 @@
   © 2026 Rafansyah Widyanto. Dibuat dengan HTML, CSS &amp; JS.
 </footer>
 
+<script src="assets/lang.js"></script>
 <script>
   /* =========================================
      DARK MODE DENGAN CIRCULAR VIEW TRANSITION 
@@ -1744,7 +1809,7 @@
       } else {
         const ph = document.createElement('div');
         ph.className = 'placeholder-txt';
-        ph.textContent = item.getAttribute('data-caption') || 'Foto belum ditambahkan';
+        ph.textContent = item.getAttribute('data-caption') || T('Foto belum ditambahkan');
         lightboxContent.appendChild(ph);
       }
     }
@@ -1809,7 +1874,7 @@
     } else {
       const ph = document.createElement('div');
       ph.className = 'placeholder-txt';
-      ph.textContent = 'File PDF/Gambar belum ditambahkan untuk "' + name + '"';
+      ph.textContent = T('File PDF/Gambar belum ditambahkan untuk') + ' "' + name + '"';
       lightboxContent.appendChild(ph);
     }
     lightbox.classList.add('single');
@@ -1828,19 +1893,19 @@
     const folders = document.querySelectorAll('.cert-folder');
     if(!dataRoot || !overlay) return;
 
-    const labels = { sertifikat: 'Sertifikat', sertifikasi: 'Sertifikasi' };
+    const labels = { sertifikat: T('Sertifikat'), sertifikasi: T('Sertifikasi') };
 
     document.querySelectorAll('.cert-folder-count').forEach(el => {
       const group = el.getAttribute('data-count-for');
       const count = dataRoot.querySelectorAll('.cert-group[data-group="' + group + '"] .cert-item').length;
-      el.textContent = count + ' dokumen';
+      el.textContent = count + ' ' + T('dokumen');
     });
 
     function renderPreview(item){
       const name = item.getAttribute('data-name') || '[Nama Dokumen]';
       const issuer = item.getAttribute('data-issuer') || '[Penerbit]';
       const year = item.getAttribute('data-year') || '';
-      const desc = item.getAttribute('data-desc') || 'Tidak ada deskripsi rinci untuk sertifikat ini.';
+      const desc = item.getAttribute('data-desc') || T('Tidak ada deskripsi rinci untuk sertifikat ini.');
       const pdf = item.getAttribute('data-pdf') || '#';
       const thumb = item.getAttribute('data-thumb') || '';
 
@@ -1854,7 +1919,7 @@
       modalPreview.innerHTML = `
         <div class="cert-preview-image">
           ${imgHTML}
-          <button class="cert-preview-btn-overlay" onclick="openPdfLightbox('${pdf}', '${name.replace(/'/g, "\\'")}')">Lihat Penuh</button>
+          <button class="cert-preview-btn-overlay" onclick="openPdfLightbox('${pdf}', '${name.replace(/'/g, "\\'")}')">${T('Lihat Penuh')}</button>
         </div>
         <div class="cert-preview-info">
           <h2>${name}</h2>
@@ -1862,7 +1927,7 @@
           <p class="desc">${desc}</p>
         </div>
         <div class="cert-preview-actions">
-          <a href="${pdf}" download>Unduh PDF</a>
+          <a href="${pdf}" download>${T('Unduh PDF')}</a>
         </div>
       `;
     }
@@ -1874,8 +1939,8 @@
       const items = dataRoot.querySelectorAll('.cert-group[data-group="' + group + '"] .cert-item');
       
       if(items.length === 0){
-        modalList.innerHTML = '<div style="padding:20px; color:var(--dim); text-align:center;">Belum ada dokumen</div>';
-        modalPreview.innerHTML = '<div class="cert-empty-state">Belum ada dokumen</div>';
+        modalList.innerHTML = '<div style="padding:20px; color:var(--dim); text-align:center;">' + T('Belum ada dokumen') + '</div>';
+        modalPreview.innerHTML = '<div class="cert-empty-state">' + T('Belum ada dokumen') + '</div>';
       } else {
         let firstItemRendered = false;
 
@@ -1982,7 +2047,7 @@
         modalActions.innerHTML += `<a href="${demo}" target="_blank" rel="noopener">↗ Live Demo</a>`;
       }
       if(repo){
-        modalActions.innerHTML += `<a href="${repo}" target="_blank" rel="noopener">Lihat Source Code (GitHub)</a>`;
+        modalActions.innerHTML += `<a href="${repo}" target="_blank" rel="noopener">${T('Lihat Source Code (GitHub)')}</a>`;
       }
 
       overlay.classList.add('open');
